@@ -183,8 +183,10 @@ const Footer: React.FC = () => {
             
             <div className="flex flex-row flex-wrap sm:flex-col gap-3 w-full max-w-sm lg:max-w-[180px]">
               {/* App Store Button */}
-              <button
-                type="button"
+              <a
+                href="https://apps.apple.com/in/app/kmr-live/id6747277181"
+                target="_blank"
+                rel="noopener noreferrer"
                 title={`Download ${SITE_NAME} on the Apple App Store`}
                 aria-label={`Download ${SITE_NAME} on the Apple App Store`}
                 className="flex items-center justify-center gap-3 rounded-xl bg-black px-4 py-2.5 text-white hover:bg-gray-900 transition-colors border border-gray-800"
@@ -199,7 +201,7 @@ const Footer: React.FC = () => {
                   <span className="text-[10px] text-gray-300">Download on the</span>
                   <span className="text-[14px] font-semibold">App Store</span>
                 </span>
-              </button>
+              </a>
 
               {/* Play Store Button */}
               <a

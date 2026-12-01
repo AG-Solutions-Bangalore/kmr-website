@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 import {
   SITE_NAME,
   SITE_AUTHOR,
@@ -159,12 +158,9 @@ let currentHead: HeadState =
     ? resolveSeoForPath(window.location.pathname)
     : headOf('home');
 
-const headListeners = new Set<(head: HeadState) => void>();
-
 export function updateSeoForPath(pathname: string, override?: SeoOverride): void {
   currentHead = resolveSeoForPath(pathname, override);
   syncHeadToDom(currentHead);
-  headListeners.forEach((listener) => listener(currentHead));
 }
 
 /**
@@ -199,55 +195,32 @@ export function useSEO(key?: SeoKey, override?: SeoOverride): void {
       ? headOf(key, { title, description, keywords, path })
       : resolveSeoForPath(window.location.pathname, { title, description, keywords, path });
     syncHeadToDom(currentHead);
-    headListeners.forEach((listener) => listener(currentHead));
   }, [key, title, description, keywords, path]);
 }
 
 /**
  * Single centralized SEO component.
- * Automatically manages page title, meta description, canonical, author, publisher, and OG tags
- * across all routes.
+ * Keeps document head tags synchronized on history navigation without rendering
+ * duplicate React 19 hoistable head elements alongside syncHeadToDom.
  */
 export function AutoSeo() {
-  const [head, setHead] = useState<HeadState>(currentHead);
-
   useEffect(() => {
-    headListeners.add(setHead);
+    syncHeadToDom(currentHead);
 
     const onLocationChange = () => {
       const nextHead = resolveSeoForPath(window.location.pathname);
       currentHead = nextHead;
       syncHeadToDom(nextHead);
-      setHead(nextHead);
     };
 
     window.addEventListener('popstate', onLocationChange);
 
     return () => {
-      headListeners.delete(setHead);
       window.removeEventListener('popstate', onLocationChange);
     };
   }, []);
 
-  return (
-    <Helmet>
-      <title>{head.title}</title>
-      <meta name="description" content={head.description} />
-      {head.keywords ? <meta name="keywords" content={head.keywords} /> : null}
-      <link rel="canonical" href={head.canonical} />
-      <meta name="robots" content="index, follow" />
-      <meta name="author" content={SITE_AUTHOR} />
-      <meta name="publisher" content={SITE_PUBLISHER} />
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:title" content={head.title} />
-      <meta property="og:description" content={head.description} />
-      <meta property="og:url" content={head.canonical} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={head.title} />
-      <meta name="twitter:description" content={head.description} />
-    </Helmet>
-  );
+  return null;
 }
 
 export const SeoHost = AutoSeo;

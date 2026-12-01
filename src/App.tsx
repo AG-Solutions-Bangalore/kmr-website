@@ -1,6 +1,5 @@
 import { RouterProvider } from 'react-router';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { HelmetProvider } from 'react-helmet-async';
 import { router } from './routes/router';
 import { queryClient } from './lib/query-client';
 import { AutoSeo } from './seo/seo';
@@ -40,15 +39,13 @@ function GSAPSync() {
 
 function App() {
   return (
-    <HelmetProvider>
-      <QueryClientProvider client={queryClient}>
-        <AutoSeo />
-        <ReactLenis root autoRaf={false}>
+    <QueryClientProvider client={queryClient}>
+      <AutoSeo />
+      <ReactLenis root autoRaf={false}>
         <GSAPSync />
         <RouterProvider router={router} />
-        </ReactLenis>
-      </QueryClientProvider>
-    </HelmetProvider>
+      </ReactLenis>
+    </QueryClientProvider>
   );
 }
 
