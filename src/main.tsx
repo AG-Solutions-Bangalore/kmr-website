@@ -17,7 +17,9 @@ function rehydrateSsgState(): void {
     };
     for (const q of state.queries ?? []) {
       if (q?.queryKey && q?.state && 'data' in q.state) {
-        queryClient.setQueryData(q.queryKey, q.state.data);
+        // Seed as stale (updatedAt: 0) so SSG HTML hydrates without flash
+        // while still refetching live CRM data (FAQs, testimonials, blogs) on load.
+        queryClient.setQueryData(q.queryKey, q.state.data, { updatedAt: 0 });
       }
     }
   } catch {
