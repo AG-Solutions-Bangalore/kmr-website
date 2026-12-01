@@ -62,6 +62,17 @@ function Navbar() {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
+  // Close the sidebar if the viewport widens to desktop so scroll lock never strands.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileMenuOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [mobileMenuOpen]);
+
   // Lock page scroll while the sidebar is open (Lenis + native fallback).
   // Both <html> and <body> are locked — iOS Safari ignores a body-only lock.
   useEffect(() => {
