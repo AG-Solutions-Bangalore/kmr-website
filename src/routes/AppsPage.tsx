@@ -14,7 +14,7 @@ const appStoreIcon = webImage('icons/App_Store_(iOS).svg');
 const playStoreIcon = webImage('icons/playStore-logo.svg');
 
 /**
- * `/apps` — Automatically redirects Android users to Google Play Store and
+ * `/app` — Automatically redirects Android users to Google Play Store and
  * iOS users to Apple App Store, while providing direct store links as a
  * fallback for desktop browsers or blocked in-app redirects.
  */

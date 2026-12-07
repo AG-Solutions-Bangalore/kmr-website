@@ -132,11 +132,11 @@ const STATIC_ROUTES: StaticRouteDef[] = [
     testiSlug: "contact",
   },
   {
-    path: "/apps",
-    key: "apps",
+    path: "/app",
+    key: "app",
     label: "Download App",
-    faqSlugs: ["apps"],
-    testiSlug: "apps",
+    faqSlugs: ["app"],
+    testiSlug: "app",
   },
   {
     path: "/blog",
@@ -210,7 +210,7 @@ function renderRouteHtml(url: string, client: QueryClient): string {
               <Route index element={<HomePage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="contact" element={<ContactPage />} />
-              <Route path="apps" element={<AppsPage />} />
+              <Route path="app" element={<AppsPage />} />
               <Route path="blog" element={<BlogsPage />} />
               <Route path="blog/:slug" element={<BlogDetailPage />} />
               <Route path="*" element={<HomePage />} />

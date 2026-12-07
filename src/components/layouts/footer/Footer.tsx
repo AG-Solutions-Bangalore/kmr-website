@@ -126,7 +126,7 @@ const Footer: React.FC = () => {
                 { label: 'Home', to: '/', title: `${SITE_NAME} Home` },
                 { label: 'About Us', to: '/about', title: `About ${SITE_NAME}` },
                 { label: 'Category', to: '/#categories', title: `Explore ${SITE_NAME} Product Categories` },
-                { label: 'App', to: '/apps', title: `Download the ${SITE_NAME} App` },
+                { label: 'App', to: '/app', title: `Download the ${SITE_NAME} App` },
                 { label: 'Contact Us', to: '/contact', title: `Contact ${SITE_NAME}` },
               ].map((link) => (
                 <li key={link.label}>

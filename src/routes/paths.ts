@@ -2,7 +2,7 @@ export const PATHS = {
   home: '/',
   about: '/about',
   contact: '/contact',
-  apps: '/apps',
+  app: '/app',
   blog: '/blog',
   blogDetail: '/blog/:slug',
   notFound: '*',

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { MainLayout } from '../components/layouts/MainLayout';
 import { HomePage } from '../modules/home/pages/HomePage';
 import { AboutPage } from '../modules/about/pages/AboutPage';
@@ -16,7 +16,8 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'contact', element: <ContactPage /> },
-      { path: 'apps', element: <AppsPage /> },
+      { path: 'app', element: <AppsPage /> },
+      { path: 'apps', element: <Navigate to={PATHS.app} replace /> },
       { path: 'blog', element: <BlogsPage /> },
       { path: 'blog/:slug', element: <BlogDetailPage /> },
       { path: PATHS.notFound, element: <NotFoundPage /> },
