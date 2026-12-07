@@ -51,6 +51,14 @@ export const SEO_CONFIG = {
       `${SITE_NAME} blog, market insights, commodity price analysis, agriculture news India, daily mandi trends, wholesale market updates`,
     path: '/blog',
   },
+  apps: {
+    title: `Download ${SITE_NAME} App | Android & iOS`,
+    description:
+      `Download the ${SITE_NAME} mobile app on Google Play Store for Android or Apple App Store for iOS for live commodity rates and market insights.`,
+    keywords:
+      `${SITE_NAME} app, download ${SITE_NAME}, Karnataka Market Reports Android app, Karnataka Market Reports iOS app`,
+    path: '/apps',
+  },
 } satisfies Record<string, SeoRouteConfig>;
 
 export type SeoKey = keyof typeof SEO_CONFIG;
@@ -83,6 +91,7 @@ export function resolveSeoForPath(pathname: string, override?: SeoOverride): Hea
   if (clean === '/') return headOf('home', override);
   if (clean === '/about') return headOf('about', override);
   if (clean === '/contact') return headOf('contact', override);
+  if (clean === '/apps') return headOf('apps', override);
   if (clean === '/blog') return headOf('blog', override);
   if (clean.startsWith('/blog/')) {
     return headOf('blog', { path: clean, ...override });

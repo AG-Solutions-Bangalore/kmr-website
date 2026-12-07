@@ -4,6 +4,7 @@ import { HomePage } from '../modules/home/pages/HomePage';
 import { AboutPage } from '../modules/about/pages/AboutPage';
 import { ContactPage } from '../modules/contact/pages/ContactPage';
 import { BlogDetailPage, BlogsPage } from '../modules/blog';
+import { AppsPage } from './AppsPage';
 import { NotFoundPage } from './NotFoundPage';
 import { PATHS } from './paths';
 
@@ -15,6 +16,7 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'contact', element: <ContactPage /> },
+      { path: 'apps', element: <AppsPage /> },
       { path: 'blog', element: <BlogsPage /> },
       { path: 'blog/:slug', element: <BlogDetailPage /> },
       { path: PATHS.notFound, element: <NotFoundPage /> },

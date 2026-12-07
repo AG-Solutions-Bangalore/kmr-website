@@ -16,7 +16,7 @@ Karnataka Market Reports (KMR LIVE) is a trusted commodity information platform 
 - [About Us](https://wa.kmrlive.in/about): Detailed company background, history, and South India market presence.
 - [Contact Us](https://wa.kmrlive.in/contact): Support hotline, email enquiry form, and office address.
 - [Blog & Analysis](https://wa.kmrlive.in/blog): Articles, commentary, and market intelligence reports.
-- [Mobile App](https://wa.kmrlive.in/#app): Android (Google Play) and iOS (App Store) mobile application download.
+- [Mobile App](https://wa.kmrlive.in/apps): Android (Google Play) and iOS (App Store) mobile application download.
 
 ## Supported Commodities
 1. **Edible Oils**: Sunflower Oil, Palm Oil (Palmolein), Mustard Oil, Groundnut (GN) Oil, Cottonseed Oil, Rice Bran Oil.

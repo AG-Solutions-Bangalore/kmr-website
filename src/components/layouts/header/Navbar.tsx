@@ -28,13 +28,13 @@ const NAV_LINKS = [
   { label: "Home", to: "/", icon: Home, title: `${SITE_NAME} Home` },
   { label: "About Us", to: "/about", icon: Users, title: `About ${SITE_NAME}` },
   { label: "Category", to: "/#categories", icon: LayoutGrid, title: `Explore ${SITE_NAME} Product Categories` },
-  { label: "App", to: "/#app", icon: Smartphone, title: `Download the ${SITE_NAME} App` },
+  { label: "App", to: "/apps", icon: Smartphone, title: `Download the ${SITE_NAME} App` },
   { label: "Contact Us", to: "/contact", icon: Mail, title: `Contact ${SITE_NAME}` },
 ];
 
 function isLinkActive(pathname: string, hash: string, to: string) {
   const [toPath, toHash] = to.split("#");
-  // Section links (/#categories, /#app) are active only on home with matching hash.
+  // Section links (/#categories) are active only on home with matching hash.
   if (toHash) {
     return pathname === (toPath || "/") && hash === `#${toHash}`;
   }
@@ -211,7 +211,7 @@ function Navbar() {
             className="hidden sm:flex h-[42px] px-6 text-sm font-bold bg-[#145eb5] hover:bg-[#145eb5]/90 text-white shadow-md rounded-full"
           >
             <Link
-              to="/#app"
+              to="/apps"
               className="flex items-center"
               title={`Download the ${SITE_NAME} App`}
               aria-label={`Download the ${SITE_NAME} App`}
@@ -333,7 +333,7 @@ function Navbar() {
                 onClick={closeMenu}
               >
                 <Link
-                  to="/#app"
+                  to="/apps"
                   onClick={closeMenu}
                   title={`Download the ${SITE_NAME} App`}
                   aria-label={`Download the ${SITE_NAME} App`}
