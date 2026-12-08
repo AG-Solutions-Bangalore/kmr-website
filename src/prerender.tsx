@@ -13,6 +13,7 @@ import { HomePage } from "./modules/home/pages/HomePage";
 import { AboutPage } from "./modules/about/pages/AboutPage";
 import { ContactPage } from "./modules/contact/pages/ContactPage";
 import { BlogDetailPage, BlogsPage } from "./modules/blog";
+import { AppsPage } from "./routes/AppsPage";
 
 import { getBlogs, getBlogBySlug } from "./modules/blog/api/blog.api";
 import { blogKeys } from "./modules/blog/hooks/useBlogs";
@@ -131,6 +132,13 @@ const STATIC_ROUTES: StaticRouteDef[] = [
     testiSlug: "contact",
   },
   {
+    path: "/app",
+    key: "app",
+    label: "Download App",
+    faqSlugs: ["app"],
+    testiSlug: "app",
+  },
+  {
     path: "/blog",
     key: "blog",
     label: "Blog",
@@ -202,6 +210,7 @@ function renderRouteHtml(url: string, client: QueryClient): string {
               <Route index element={<HomePage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="contact" element={<ContactPage />} />
+              <Route path="app" element={<AppsPage />} />
               <Route path="blog" element={<BlogsPage />} />
               <Route path="blog/:slug" element={<BlogDetailPage />} />
               <Route path="*" element={<HomePage />} />

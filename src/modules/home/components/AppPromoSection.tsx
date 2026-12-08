@@ -1,3 +1,4 @@
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/app-links";
 import { webImage } from "@/lib/web-images";
 import { SITE_NAME } from "@/seo/schemas";
 
@@ -167,7 +168,7 @@ export function AppPromoSection() {
             <div className="promo-element flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
               {/* App Store Button */}
               <a
-                href="https://apps.apple.com/in/app/kmr-live/id6747277181"
+                href={APP_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Download ${SITE_NAME} on the Apple App Store`}
@@ -192,7 +193,7 @@ export function AppPromoSection() {
 
               {/* Google Play Button */}
               <a
-                href="https://play.google.com/store/apps/details?id=com.kmr.agsolutions&pcampaignid=web_share"
+                href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Download ${SITE_NAME} on Google Play`}

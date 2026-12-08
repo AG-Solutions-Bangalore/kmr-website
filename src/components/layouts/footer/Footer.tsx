@@ -7,6 +7,7 @@ import { webImage } from "@/lib/web-images";
 const appStoreIcon = webImage("icons/App_Store_(iOS).svg");
 const playStoreIcon = webImage("icons/playStore-logo.svg");
 import { NewsletterForm } from "../../../modules/contact/components/NewsletterForm";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/app-links";
 import { SITE_NAME } from "@/seo/schemas";
 
 // Logo served from `public/logo.webp` (stable URL, cached by the browser).
@@ -125,7 +126,7 @@ const Footer: React.FC = () => {
                 { label: 'Home', to: '/', title: `${SITE_NAME} Home` },
                 { label: 'About Us', to: '/about', title: `About ${SITE_NAME}` },
                 { label: 'Category', to: '/#categories', title: `Explore ${SITE_NAME} Product Categories` },
-                { label: 'App', to: '/#app', title: `Download the ${SITE_NAME} App` },
+                { label: 'App', to: '/app', title: `Download the ${SITE_NAME} App` },
                 { label: 'Contact Us', to: '/contact', title: `Contact ${SITE_NAME}` },
               ].map((link) => (
                 <li key={link.label}>
@@ -184,7 +185,7 @@ const Footer: React.FC = () => {
             <div className="flex flex-row flex-wrap sm:flex-col gap-3 w-full max-w-sm lg:max-w-[180px]">
               {/* App Store Button */}
               <a
-                href="https://apps.apple.com/in/app/kmr-live/id6747277181"
+                href={APP_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Download ${SITE_NAME} on the Apple App Store`}
@@ -205,7 +206,7 @@ const Footer: React.FC = () => {
 
               {/* Play Store Button */}
               <a
-                href="https://play.google.com/store/apps/details?id=com.kmr.agsolutions&pcampaignid=web_share"
+                href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Download ${SITE_NAME} on Google Play`}

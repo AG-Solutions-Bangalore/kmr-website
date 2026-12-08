@@ -120,7 +120,7 @@ function HeroSection() {
             </Button>
             <Button size="lg" variant="outline" asChild className="group rounded-full w-full sm:w-auto justify-center">
               <Link
-                to="/#app"
+                to="/app"
                 title={`Download the ${SITE_NAME} App`}
                 aria-label={`Download the ${SITE_NAME} App`}
               >
